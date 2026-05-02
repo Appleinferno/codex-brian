@@ -1,0 +1,131 @@
+<style>
+  .fcj-simple-cta {
+    background: linear-gradient(135deg, #2f272a 0%, #1d1a16 100%);
+    border-radius: 5px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .fcj-simple-cta *,
+  .fcj-simple-cta *::before,
+  .fcj-simple-cta *::after {
+    box-sizing: border-box;
+  }
+
+  .fcj-simple-cta__title {
+    margin: 0 0 0.75rem;
+    color: #ffffff !important;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .fcj-simple-cta__copy {
+    margin: 0 auto 1.5rem;
+    max-width: 42rem;
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .fcj-simple-cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .fcj-simple-cta__button,
+  .fcj-simple-cta__button:link,
+  .fcj-simple-cta__button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0.95em 1.6em;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease,
+      border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .fcj-simple-cta__button--text,
+  .fcj-simple-cta__button--text:link,
+  .fcj-simple-cta__button--text:visited {
+    background: #0cba6c !important;
+    border-color: #0cba6c !important;
+    color: #ffffff !important;
+  }
+
+  .fcj-simple-cta__button--text:hover,
+  .fcj-simple-cta__button--text:focus-visible {
+    background: #cff2e2 !important;
+    border-color: #cff2e2 !important;
+    color: #1d1a16 !important;
+    transform: translateY(-1px);
+  }
+
+  .fcj-simple-cta__button--quote,
+  .fcj-simple-cta__button--quote:link,
+  .fcj-simple-cta__button--quote:visited {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+  }
+
+  .fcj-simple-cta__button--quote:hover,
+  .fcj-simple-cta__button--quote:focus-visible {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #1d1a16 !important;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 767px) {
+    .fcj-simple-cta {
+      padding: 2rem 1.25rem;
+    }
+
+    .fcj-simple-cta__title {
+      font-size: 28px;
+    }
+
+    .fcj-simple-cta__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .fcj-simple-cta__button {
+      width: 100%;
+    }
+  }
+</style>
+
+<section class="fcj-simple-cta" aria-labelledby="fcj-simple-cta-title">
+  <h2 class="fcj-simple-cta__title" id="fcj-simple-cta-title">
+    Ready To Get Your Project Moving?
+  </h2>
+  <p class="fcj-simple-cta__copy">
+    Text us a photo and a few details, or use the online form to get your free quote.
+  </p>
+  <div class="fcj-simple-cta__actions">
+    <a
+      class="fcj-simple-cta__button fcj-simple-cta__button--text"
+      href="sms:+18287819745"
+      aria-label="Text 1st Choice Junk Removal at 828 781 9745"
+      >Text (828) 781-9745</a
+    >
+    <a
+      class="fcj-simple-cta__button fcj-simple-cta__button--quote"
+      href="/get-a-free-quote/"
+      aria-label="Use the online quote form"
+      >Get A Free Quote Online</a
+    >
+  </div>
+</section>
