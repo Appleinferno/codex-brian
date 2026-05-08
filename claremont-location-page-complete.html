@@ -1,0 +1,861 @@
+<style>
+  .fccl-page {
+    --fccl-ink: #1d1a16;
+    --fccl-deep: #2f272a;
+    --fccl-white: #ffffff;
+    --fccl-glass: #ffffff2b;
+    --fccl-green: #0cba6c;
+    --fccl-mint: #cff2e2;
+    --fccl-line: #d5d8da;
+    --fccl-panel: #f1efef;
+    --fccl-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    color: var(--fccl-ink);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .fccl-page,
+  .fccl-page *,
+  .fccl-page *::before,
+  .fccl-page *::after {
+    box-sizing: border-box;
+  }
+
+  .fccl-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .fccl-hero {
+    background: linear-gradient(
+      90deg,
+      var(--fccl-deep) 0 63%,
+      var(--fccl-panel) 63% 100%
+    );
+    color: var(--fccl-white);
+    padding: 7em 0;
+  }
+
+  .fccl-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .fccl-hero__content {
+    max-width: 760px;
+  }
+
+  .fccl-page .fccl-eyebrow {
+    margin: 0 0 0.9rem;
+    color: var(--fccl-green) !important;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1.6px;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .fccl-page .fccl-breadcrumbs a,
+  .fccl-page .fccl-breadcrumbs a:link,
+  .fccl-page .fccl-breadcrumbs a:visited {
+    color: var(--fccl-green) !important;
+    text-decoration: none;
+  }
+
+  .fccl-page .fccl-breadcrumbs a:hover,
+  .fccl-page .fccl-breadcrumbs a:focus-visible {
+    color: var(--fccl-mint) !important;
+    text-decoration: underline;
+  }
+
+  .fccl-page .fccl-breadcrumbs span {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .fccl-page .fccl-title {
+    margin: 0 0 1.1rem;
+    color: var(--fccl-white) !important;
+    -webkit-text-fill-color: var(--fccl-white);
+    font-family: inherit;
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1;
+    max-width: 11ch;
+  }
+
+  .fccl-page .fccl-lead {
+    margin: 0 0 1rem;
+    max-width: 45rem;
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  .fccl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.8rem 0 1rem;
+  }
+
+  .fccl-page .fccl-btn,
+  .fccl-page .fccl-btn:link,
+  .fccl-page .fccl-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0.95em 1.6em;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease,
+      border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .fccl-page .fccl-btn--primary,
+  .fccl-page .fccl-btn--primary:link,
+  .fccl-page .fccl-btn--primary:visited {
+    background: var(--fccl-green) !important;
+    border-color: var(--fccl-green) !important;
+    color: var(--fccl-white) !important;
+  }
+
+  .fccl-page .fccl-btn--primary:hover,
+  .fccl-page .fccl-btn--primary:focus-visible {
+    background: var(--fccl-mint) !important;
+    border-color: var(--fccl-mint) !important;
+    color: var(--fccl-ink) !important;
+    transform: translateY(-1px);
+  }
+
+  .fccl-page .fccl-btn--secondary,
+  .fccl-page .fccl-btn--secondary:link,
+  .fccl-page .fccl-btn--secondary:visited {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    color: var(--fccl-white) !important;
+  }
+
+  .fccl-page .fccl-btn--secondary:hover,
+  .fccl-page .fccl-btn--secondary:focus-visible {
+    background: var(--fccl-white) !important;
+    border-color: var(--fccl-white) !important;
+    color: var(--fccl-ink) !important;
+    transform: translateY(-1px);
+  }
+
+  .fccl-page .fccl-note {
+    margin: 0;
+    max-width: 42rem;
+    color: rgba(255, 255, 255, 0.84) !important;
+    font-size: 14px;
+  }
+
+  .fccl-hero__panel {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .fccl-card {
+    width: 100%;
+    max-width: 470px;
+    background: var(--fccl-white);
+    color: var(--fccl-ink);
+    border-radius: 5px;
+    border-top: 5px solid var(--fccl-green);
+    box-shadow: var(--fccl-shadow);
+    padding: 2.2em;
+  }
+
+  .fccl-page .fccl-card__eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--fccl-green) !important;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+  }
+
+  .fccl-page .fccl-card__title {
+    margin: 0 0 1.25rem;
+    color: var(--fccl-deep) !important;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .fccl-card__list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+  }
+
+  .fccl-card__item {
+    background: var(--fccl-panel);
+    border: 1px solid var(--fccl-line);
+    border-radius: 5px;
+    padding: 1rem;
+  }
+
+  .fccl-card__item dt {
+    margin: 0 0 0.35rem;
+    color: var(--fccl-deep);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .fccl-card__item dd {
+    margin: 0;
+  }
+
+  .fccl-main {
+    background: linear-gradient(
+      180deg,
+      var(--fccl-white) 0 52%,
+      #faf9f8 52% 100%
+    );
+  }
+
+  .fccl-section {
+    padding: 5em 0;
+  }
+
+  .fccl-section + .fccl-section {
+    border-top: 1px solid var(--fccl-line);
+  }
+
+  .fccl-section__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(260px, 0.75fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .fccl-section__grid--reverse {
+    grid-template-columns: minmax(260px, 0.75fr) minmax(0, 0.95fr);
+  }
+
+  .fccl-section__content {
+    min-width: 0;
+  }
+
+  .fccl-page h2.fccl-h2 {
+    margin: 0 0 0.85rem;
+    color: var(--fccl-deep);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .fccl-page h3.fccl-h3 {
+    margin: 1.75rem 0 0.75rem;
+    color: var(--fccl-green);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .fccl-page .fccl-copy {
+    margin: 0 0 1rem;
+  }
+
+  .fccl-page .fccl-list {
+    margin: 1.3rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .fccl-page .fccl-list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .fccl-figure {
+    margin: 0;
+    background: var(--fccl-panel);
+    border: 1px solid var(--fccl-line);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: var(--fccl-shadow);
+  }
+
+  .fccl-figure__media {
+    display: grid;
+    place-items: center;
+    min-height: 300px;
+    padding: 1rem;
+    background:
+      linear-gradient(135deg, rgba(12, 186, 108, 0.12), rgba(255, 255, 255, 0)),
+      linear-gradient(160deg, #ffffff, #ece9e8);
+    color: var(--fccl-deep);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fccl-figure figcaption {
+    padding: 1rem 1.1rem 1.1rem;
+    font-size: 14px;
+    color: var(--fccl-deep);
+  }
+
+  .fccl-faq {
+    background: var(--fccl-deep);
+    color: var(--fccl-white);
+  }
+
+  .fccl-page .fccl-faq h2.fccl-h2,
+  .fccl-page .fccl-faq h3.fccl-h3 {
+    color: var(--fccl-white);
+  }
+
+  .fccl-page .fccl-faq .fccl-copy {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .fccl-faq__items {
+    display: grid;
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .fccl-faq__item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--fccl-glass);
+    border-radius: 5px;
+    padding: 1.4rem;
+  }
+
+  @media (max-width: 1024px) {
+    .fccl-page {
+      font-size: 15px;
+    }
+
+    .fccl-hero {
+      background: linear-gradient(
+        180deg,
+        var(--fccl-deep) 0 70%,
+        var(--fccl-panel) 70% 100%
+      );
+      padding: 5em 0;
+    }
+
+    .fccl-hero__grid,
+    .fccl-section__grid,
+    .fccl-section__grid--reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .fccl-page .fccl-title {
+      font-size: 48px;
+      max-width: none;
+    }
+
+    .fccl-page h2.fccl-h2 {
+      font-size: 36px;
+    }
+
+    .fccl-hero__panel {
+      justify-content: stretch;
+    }
+
+    .fccl-card {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .fccl-page {
+      font-size: 14px;
+    }
+
+    .fccl-hero {
+      padding: 4em 0 2.5em;
+    }
+
+    .fccl-page .fccl-title {
+      font-size: 38px;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+
+    .fccl-page h2.fccl-h2 {
+      font-size: 28px;
+    }
+
+    .fccl-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .fccl-page .fccl-btn {
+      width: 100%;
+    }
+
+    .fccl-card {
+      padding: 1.5em;
+    }
+
+    .fccl-figure__media {
+      min-height: 220px;
+    }
+  }
+</style>
+
+<div class="fccl-page">
+  <section class="fccl-hero" aria-labelledby="fccl-page-title">
+    <div class="fccl-wrap">
+      <div class="fccl-hero__grid">
+        <div class="fccl-hero__content">
+          <p class="fccl-eyebrow fccl-breadcrumbs">
+            <a href="https://1stchoicejunkremovalnc.com/">Home</a>
+            <span aria-hidden="true"> / </span>
+            <a href="https://1stchoicejunkremovalnc.com/junk-removal-nc/">Junk Removal NC</a>
+            <span aria-hidden="true"> / </span>
+            <a href="https://1stchoicejunkremovalnc.com/junk-removal-nc/catawba-county-junk-removal-nc/">Catawba County</a>
+            <span aria-hidden="true"> / </span>
+            <span>Claremont</span>
+          </p>
+          <h1 class="fccl-title" id="fccl-page-title">
+            Clear Out Claremont Properties Without The Stress
+          </h1>
+          <p class="fccl-lead">
+            When people search for claremont junk removal nc, they usually want fast
+            answers, clear pricing, and a crew that can handle the heavy lifting
+            without turning the day into a bigger project.
+          </p>
+          <p class="fccl-lead">
+            This page is built for homeowners, rental owners, and business managers
+            who need bulky items gone, floors protected, and scheduling that feels
+            straightforward from the first call to the last sweep.
+          </p>
+
+          <div class="fccl-actions">
+            <a class="fccl-btn fccl-btn--primary" href="/contact/" aria-label="Request a quote">
+              Get A Free Quote
+            </a>
+            <a class="fccl-btn fccl-btn--secondary" href="tel:8287819745" aria-label="Call now">
+              Call (828) 781-9745
+            </a>
+          </div>
+
+          <p class="fccl-note">Local scheduling, honest quoting, and a cleaner finish.</p>
+        </div>
+
+        <aside class="fccl-hero__panel" aria-label="Overview details">
+          <div class="fccl-card">
+            <p class="fccl-card__eyebrow">Local Page Overview</p>
+            <div class="fccl-card__title">Built for homes, rentals, and light commercial spaces.</div>
+            <dl class="fccl-card__list">
+              <div class="fccl-card__item">
+                <dt>Best Fit</dt>
+                <dd>Bulky furniture, mixed household piles, yard leftovers, and oversized items.</dd>
+              </div>
+              <div class="fccl-card__item">
+                <dt>Common Goals</dt>
+                <dd>Open floor space, speed up turnovers, and simplify the hauling part of the job.</dd>
+              </div>
+              <div class="fccl-card__item">
+                <dt>Coverage Style</dt>
+                <dd>Simple arrival windows, on-site confirmation, and full loading by the crew.</dd>
+              </div>
+            </dl>
+            <div class="fccl-copy">Built around residential jobs, turnover prep, and piles too large for a normal cart.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main class="fccl-main">
+    <section class="fccl-section" aria-labelledby="fccl-h2-1">
+      <div class="fccl-wrap">
+        <div class="fccl-section__content">
+          <h2 class="fccl-h2" id="fccl-h2-1">Why Claremont Property Owners Call 1st Choice First</h2>
+          <h3 class="fccl-h3">A Local Crew With Practical Expectations</h3>
+          <p class="fccl-copy">
+            The people who reach out most often are trying to regain usable square
+            footage, reduce visual clutter, and stop a small issue from becoming a
+            bigger weekend task.
+          </p>
+          <p class="fccl-copy">
+            What helps most is having a single leader on the job who can confirm the
+            load plan, answer questions on site, and keep the pace steady.
+          </p>
+          <p class="fccl-copy">
+            Our approach is direct: show up, assess the volume, protect access
+            points, load efficiently, and leave the space looking noticeably better
+            than it did before we arrived.
+          </p>
+          <p class="fccl-copy">
+            That steady process works well for spare rooms, garages, back porches,
+            rental turnovers, and mixed-item piles that have built up over time.
+          </p>
+          <ul class="fccl-list">
+            <li>Attics, bonus rooms, and packed corners.</li>
+            <li>Garage walls lined with old furniture and bins.</li>
+            <li>Storage areas that need a clean walking path again.</li>
+            <li>Rental spaces that need faster turnover preparation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-2">
+      <div class="fccl-wrap">
+        <div class="fccl-section__grid">
+          <div class="fccl-section__content">
+            <h2 class="fccl-h2" id="fccl-h2-2">What Claremont Junk Often Looks Like In Real Homes</h2>
+            <h3 class="fccl-h3">The Items That Usually Take The Most Space</h3>
+            <p class="fccl-copy">
+              A typical claremont junk situation includes worn furniture, outdated
+              exercise gear, broken shelving, boxed leftovers from past projects,
+              and household items that no longer fit the way a family lives.
+            </p>
+            <p class="fccl-copy">
+              The most common trouble spot is not weight alone; it is the way
+              awkward shapes block walkways, corner storage areas, or keep a room
+              from being useful again.
+            </p>
+            <p class="fccl-copy">
+              We also hear from clients who are moving and need to decide quickly
+              what deserves the truck, what should stay, and what no longer needs
+              to make the trip.
+            </p>
+            <p class="fccl-copy">
+              That kind of decision-making is easier when the hauling plan is
+              already mapped out and the work can happen in a single visit.
+            </p>
+          </div>
+          <figure class="fccl-figure">
+            <div class="fccl-figure__media">Image Placeholder</div>
+            <figcaption>Suggested photo: a packed garage before a local hauling appointment.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-3">
+      <div class="fccl-wrap">
+        <div class="fccl-section__content">
+          <h2 class="fccl-h2" id="fccl-h2-3">Simple Recycling Paths For Reusable Materials</h2>
+          <h3 class="fccl-h3">How We Sort What Still Has A Better Destination</h3>
+          <p class="fccl-copy">
+            Whenever possible, we look for recycling options that keep metal,
+            cardboard, and other accepted materials from taking up room in a
+            landfill load.
+          </p>
+          <p class="fccl-copy">
+            The goal is not to overpromise specialty handling; it is to separate
+            what makes sense, route it appropriately, and keep the rest of the
+            load organized.
+          </p>
+          <p class="fccl-copy">
+            For anything that belongs in standard non-hazardous solid waste disposal
+            channels, we explain the handling path in plain language so expectations
+            stay clear.
+          </p>
+          <p class="fccl-copy">
+            That combination of sorting and transparency helps customers feel
+            confident about what is leaving the property and where it is headed
+            next.
+          </p>
+          <ul class="fccl-list">
+            <li>Cardboard separated from mixed household material.</li>
+            <li>Metal pieces grouped together for easier handling.</li>
+            <li>Loose bagged material stacked to speed loading.</li>
+            <li>Reusable pathways considered whenever practical.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-4">
+      <div class="fccl-wrap">
+        <div class="fccl-section__content">
+          <h2 class="fccl-h2" id="fccl-h2-4">Fast Next-Day Scheduling When Timing Matters</h2>
+          <h3 class="fccl-h3">How Booking Windows Usually Open Up</h3>
+          <p class="fccl-copy">
+            When availability lines up, same-day junk pickup can be the fastest
+            way to clear an urgent pile before guests arrive, contractors return,
+            or a lease deadline closes in.
+          </p>
+          <p class="fccl-copy">
+            If the calendar is tighter, next-day scheduling still gives many
+            clients the speed they want without the uncertainty of a long wait.
+          </p>
+          <p class="fccl-copy">
+            We keep the booking conversation simple by focusing on load size,
+            access, stairs, gate codes, and whether anything needs to be taken
+            apart before arrival.
+          </p>
+          <p class="fccl-copy">
+            That information makes it easier to suggest a realistic arrival
+            window instead of giving a vague promise that eats up your whole
+            afternoon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-5">
+      <div class="fccl-wrap">
+        <div class="fccl-section__grid fccl-section__grid--reverse">
+          <figure class="fccl-figure">
+            <div class="fccl-figure__media">Image Placeholder</div>
+            <figcaption>Suggested photo: a truck parked close to a driveway loading area.</figcaption>
+          </figure>
+          <div class="fccl-section__content">
+            <h2 class="fccl-h2" id="fccl-h2-5">When Dumpsters Are More Work Than Help</h2>
+            <h3 class="fccl-h3">Why Full Loading Can Save Time</h3>
+            <p class="fccl-copy">
+              Some property owners compare full loading with dumpsters because
+              they want the easiest path for a short cleanup stretch and do not
+              want a container sitting in the driveway.
+            </p>
+            <p class="fccl-copy">
+              A hauling crew is often the better fit when items are inside the
+              house, spread across several areas, or too awkward to drag out
+              alone.
+            </p>
+            <p class="fccl-copy">
+              That is especially true when curbside junk is not an option,
+              neighborhood rules are strict, or the material is nowhere near the
+              street.
+            </p>
+            <p class="fccl-copy">
+              Instead of renting equipment, protecting pavement, and filling the
+              container yourself, you can hand the tough part off and keep the
+              day on track.
+            </p>
+            <ul class="fccl-list">
+              <li>No need to stage a container for several days.</li>
+              <li>No separate loading labor to coordinate.</li>
+              <li>No extra driveway planning for placement and pickup.</li>
+              <li>No guessing how much volume you will really need.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-6">
+      <div class="fccl-wrap">
+        <div class="fccl-section__content">
+          <h2 class="fccl-h2" id="fccl-h2-6">Full Removal Services For Houses, Rentals, And Shops</h2>
+          <h3 class="fccl-h3">What Fits Well With Our Work Style</h3>
+          <p class="fccl-copy">
+            Our removal services are best for mixed loads that include furniture,
+            bagged material, old fixtures, and bulky leftovers that need hands-on
+            loading.
+          </p>
+          <p class="fccl-copy">
+            If your project needs a more tailored removal service, the planning
+            conversation can cover access, labor intensity, timing, and whether
+            multiple pickup points are involved.
+          </p>
+          <p class="fccl-copy">
+            The biggest advantage of professional junk removal is that the
+            lifting, stacking, and carryout happen with a system instead of
+            guesswork.
+          </p>
+          <p class="fccl-copy">
+            That creates a smoother experience for landlords, homeowners, and
+            local operators who want the space cleared without coordinating extra
+            labor.
+          </p>
+          <ul class="fccl-list">
+            <li>Single bulky pieces that need two-person handling.</li>
+            <li>Mixed piles gathered from several rooms.</li>
+            <li>Turnover prep between tenants or family use.</li>
+            <li>Small commercial spaces with limited access points.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-7">
+      <div class="fccl-wrap">
+        <div class="fccl-section__content">
+          <h2 class="fccl-h2" id="fccl-h2-7">How Junk Pickup Moves From Quote To Completion</h2>
+          <p class="fccl-copy">
+            A normal junk pickup starts with a quick description of the items,
+            then a rough sense of volume, then a scheduling conversation that
+            narrows the arrival window.
+          </p>
+          <p class="fccl-copy">
+            Photos help, but they are not always necessary when the pile is easy
+            to describe and the access conditions are straightforward.
+          </p>
+          <p class="fccl-copy">
+            This matters for rental owners, church volunteers, and department
+            managers who need the process to be easy to explain to someone else.
+          </p>
+          <p class="fccl-copy">
+            Once the crew is on site, the final quote can be confirmed before
+            loading begins so there is no confusion about what is included.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-8">
+      <div class="fccl-wrap">
+        <div class="fccl-section__grid">
+          <div class="fccl-section__content">
+            <h2 class="fccl-h2" id="fccl-h2-8">Property Trash Removal Without The Usual Hassle</h2>
+            <p class="fccl-copy">
+              For many households, trash removal becomes urgent after a room
+              resets, a minor renovation wraps up, or a large delivery leaves too
+              much packing material behind.
+            </p>
+            <p class="fccl-copy">
+              It also helps small teams clear a back room, storage area, or
+              office suite without pulling employees away from normal work.
+            </p>
+            <p class="fccl-copy">
+              The best results come from grouping like items together, opening a
+              clean path to the door, and separating anything fragile that should
+              stay.
+            </p>
+            <p class="fccl-copy">
+              That little bit of prep lets the loading phase move faster and
+              reduces the chance of missed pieces hiding behind larger objects.
+            </p>
+            <ul class="fccl-list">
+              <li>Bagged material grouped near the exit.</li>
+              <li>Fragile keep-items moved into a separate zone.</li>
+              <li>Clear walking lanes through hallways and doors.</li>
+              <li>Loose hardware collected before loading begins.</li>
+            </ul>
+          </div>
+          <figure class="fccl-figure">
+            <div class="fccl-figure__media">Image Placeholder</div>
+            <figcaption>Suggested photo: a cleared room with a simple path to the doorway.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section" aria-labelledby="fccl-h2-9">
+      <div class="fccl-wrap">
+        <div class="fccl-section__grid fccl-section__grid--reverse">
+          <figure class="fccl-figure">
+            <div class="fccl-figure__media">Image Placeholder</div>
+            <figcaption>Suggested photo: a crew loading mixed material from a yard or outbuilding.</figcaption>
+          </figure>
+          <div class="fccl-section__content">
+            <h2 class="fccl-h2" id="fccl-h2-9">A Pickup Service That Fits Real Schedules</h2>
+            <p class="fccl-copy">
+              A reliable pickup service is valuable because it turns a vague
+              to-do into a defined appointment with a clear start, finish, and
+              scope.
+            </p>
+            <p class="fccl-copy">
+              That matters even more when debris removal is part of the job and
+              the leftover material is dusty, awkward, or scattered across a
+              yard or outbuilding.
+            </p>
+            <p class="fccl-copy">
+              For many owners, the difference comes down to having a simple
+              program for access, approval, and timing instead of piecing the
+              plan together at the last minute.
+            </p>
+            <p class="fccl-copy">
+              With that structure in place, families can stay focused on daily
+              routines while the site gets cleared by people who already know the
+              sequence.
+            </p>
+            <ul class="fccl-list">
+              <li>Early communication about access and parking.</li>
+              <li>Defined load areas before anyone starts lifting.</li>
+              <li>Clear confirmation of the final scope on site.</li>
+              <li>One visit that wraps the work in an orderly sequence.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fccl-section fccl-faq" aria-labelledby="fccl-h2-10">
+      <div class="fccl-wrap">
+        <h2 class="fccl-h2" id="fccl-h2-10">Debris Removal FAQ For Claremont Properties</h2>
+        <p class="fccl-copy">
+          These answers cover the questions we hear most often from residents,
+          landlords, and small commercial property contacts in the area.
+        </p>
+        <p class="fccl-copy">
+          A surprising number of callers arrive here after typing republic services is
+          into a search bar and realizing their bulky-item situation needs a
+          private hauling crew rather than a standard route.
+        </p>
+
+        <div class="fccl-faq__items">
+          <article class="fccl-faq__item">
+            <h3 class="fccl-h3">How should I prepare before the crew arrives?</h3>
+            <p class="fccl-copy">
+              For a larger cleanout, the best first step is identifying what is
+              definitely leaving so the loading path stays obvious once work
+              begins.
+            </p>
+            <p class="fccl-copy">
+              If possible, move keep-items away from the pile, secure pets, and
+              note any narrow turns, stairs, or gate latches before the truck
+              pulls up.
+            </p>
+          </article>
+
+          <article class="fccl-faq__item">
+            <h3 class="fccl-h3">Can you take items from more than one area on the same visit?</h3>
+            <p class="fccl-copy">
+              Yes, as long as the scope is discussed up front, crews can usually
+              collect items from garages, spare rooms, porches, sheds, and
+              multiple access points on the same property.
+            </p>
+            <p class="fccl-copy">
+              Sharing that layout during scheduling helps the team estimate labor
+              more accurately and arrive ready for the carry distance involved.
+            </p>
+          </article>
+
+          <article class="fccl-faq__item">
+            <h3 class="fccl-h3">What kinds of materials need extra discussion first?</h3>
+            <p class="fccl-copy">
+              Anything unusually heavy, sharply broken, wet, or part of a recent
+              tear-out should be mentioned early so the loading plan matches the
+              actual conditions on site.
+            </p>
+            <p class="fccl-copy">
+              That quick conversation is also helpful when materials are stacked
+              above shoulder height or packed into a tight attic, crawlspace, or
+              rear structure.
+            </p>
+          </article>
+
+          <article class="fccl-faq__item">
+            <h3 class="fccl-h3">How do quotes stay clear and easy to understand?</h3>
+            <p class="fccl-copy">
+              Quotes work best when both sides are looking at the same pile, the
+              same access path, and the same definition of what is leaving during
+              the visit.
+            </p>
+            <p class="fccl-copy">
+              Once that scope is confirmed, the rest of the appointment usually
+              feels straightforward because the order of work is already settled.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
